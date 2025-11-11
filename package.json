@@ -1,15 +1,17 @@
 {
   "name": "@ship-saga/source",
-  "version": "0.0.0",
-  "license": "MIT",
+  "version": "0.0.1",
+  "license": "BSD-3",
   "scripts": {},
-  "private": true,
+  "private": false,
   "dependencies": {},
   "devDependencies": {
     "@nx/js": "22.0.3",
     "@swc-node/register": "~1.9.1",
     "@swc/core": "~1.5.7",
     "@swc/helpers": "~0.5.11",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.6",
     "nx": "22.0.3",
     "prettier": "^2.6.2",
     "tslib": "^2.3.0",
@@ -17,5 +19,15 @@
   },
   "workspaces": [
     "packages/*"
-  ]
+  ],
+  "husky": {
+    "hooks": {
+        "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "*.{js,json,css,scss,md,ts,html,graphql}": [
+      "yarn format --uncommitted"
+    ]
+  }
 }
